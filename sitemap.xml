@@ -2,17 +2,23 @@
     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
     xmlns:xhtml="http://www.w3.org/1999/xhtml"
     ><url>
+            <loc>https://graef.io/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/categories/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/tags/design/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/tags/geometry/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/tags/graef.io/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/the-story-behind-my-logo/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/categories/other/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/posts/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/tags/rubiks-cube/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>https://graef.io/tags/</loc><lastmod>2026-12-22T09:23:44&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
             <loc>https://graef.io/tags/ai/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/categories/ai/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>https://graef.io/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/automation/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>https://graef.io/categories/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/detection/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/how-to-detect-and-humanise-ai-text/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/humanizer/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/llm/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>https://graef.io/posts/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>https://graef.io/tags/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/tooling/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/writing/</loc><lastmod>2026-08-26T09:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/copilot/</loc><lastmod>2026-06-23T14:00:00&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
@@ -66,7 +72,6 @@
             <loc>https://graef.io/create-your-own-official-azure-pipeline-agents-images-and-github-actions-runner-images/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/golden-image/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/image/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>https://graef.io/categories/other/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/packer/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/packer-build/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>https://graef.io/tags/packerfile/</loc><lastmod>2023-09-28T20:06:10&#43;10:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Geometry on Automate everything </title>
+		<link>https://graef.io/tags/geometry/</link>
+		<description>Recent content in Geometry on Automate everything </description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+			<managingEditor>sebastian@graef.io (Sebastian Gräf)</managingEditor>
+		
+		
+			<webMaster>sebastian@graef.io (Sebastian Gräf)</webMaster>
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 09:23:44 +1000</lastBuildDate>
+		
+			<atom:link href="https://graef.io/tags/geometry/rss.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How a Rubik&#39;s Cube Became My Logo</title>
+				<link>https://graef.io/the-story-behind-my-logo/</link>
+				<pubDate>Tue, 22 Dec 2026 09:23:44 +1000</pubDate><author>sebastian@graef.io (Sebastian Gräf)</author>
+				<guid>https://graef.io/the-story-behind-my-logo/</guid>
+				<description>&lt;p&gt;Can you still see the Rubik&amp;rsquo;s Cube in my logo? I can, but then again I drew it.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
