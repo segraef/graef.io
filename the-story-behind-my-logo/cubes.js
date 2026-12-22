@@ -38,58 +38,66 @@ const turn = ([x, y, z], k) => (k ? [z, y, -x] : [x, y, z]);
 const rgb = (h) => [1, 3, 5].map((n) => parseInt(h.slice(n, n + 2), 16));
 const ink = (c, v = 1, a = 1, w = 0) =>
   `rgba(${c.map((b) => Math.round(b * v + (255 - b) * w)).join(',')},${a})`;
-const design = [
-  ['020', '#07ad72', [-7, -252.124356, -193.846097, -360, -7, -467.875644]],
-  ['121', '#9db728', [7, -467.875644, 193.846097, -360, 7, -252.124356]],
-  ['122', '#0784c2', [-214.846097, -132.124356, -401.692194, -240, -214.846097, -347.875644]],
-  ['010', '#08a1a8', [-200.846097, -347.875644, -14, -240, -200.846097, -132.124356]],
-  ['221', '#e2a314', [200.846097, -132.124356, 14, -240, 200.846097, -347.875644]],
-  ['022', '#564ad5', [-408.692194, -227.875644, -221.846097, -120, -408.692194, -12.124356]],
-  ['011', '#a336ba', [-214.846097, 107.875644, -401.692194, 0, -214.846097, -107.875644]],
-  ['111', '#de2279', [200.846097, 107.875644, 14, 0, 200.846097, -107.875644]],
-  ['110', '#a336ba', [214.846097, -107.875644, 401.692194, 0, 214.846097, 107.875644]],
-  ['012', '#de2279', [-408.692194, 12.124356, -221.846097, 120, -408.692194, 227.875644]],
-  ['211', '#564ad5', [408.692194, 227.875644, 221.846097, 120, 408.692194, 12.124356]],
-  ['001', '#f46124', [-214.846097, 347.875644, -401.692194, 240, -214.846097, 132.124356]],
-  ['112', '#e2a314', [-200.846097, 132.124356, -14, 240, -200.846097, 347.875644]],
-  ['100', '#08a1a8', [200.846097, 347.875644, 14, 240, 200.846097, 132.124356]],
-  ['200', '#0784c2', [214.846097, 132.124356, 401.692194, 240, 214.846097, 347.875644]],
-  ['102', '#9db728', [-7, 467.875644, -193.846097, 360, -7, 252.124356]],
-  ['201', '#07ad72', [7, 252.124356, 193.846097, 360, 7, 467.875644]],
+// Six paths between opposite corners divide a block into congruent wedges.
+const cuts = ['012', '021', '201', '210', '120', '102'].map((order) => {
+  const path = [[-0.5, -0.5, -0.5]];
+  for (const axis of order) path.push(add(path.at(-1), axes[axis]));
+  // The diagonal projects to one point. Inset about the triangle's projected
+  // centre to leave the same 14-unit gutters as the 240-unit Harmonic grid.
+  const pivot = mul(add(path[1], path[2]), 1 / 3);
+  const inset = (14 * sq) / 240;
+  return path.map((v) => add(mul(v, 1 - inset), mul(pivot, inset)));
+});
+// Number the wedges from the pink centre to the gold tip. Zero is clear glass.
+const layout = [
+  [
+    [1, 0, 0],
+    [3, 4, 5, 0, 0, 0],
+  ],
+  [
+    [0, -1, 0],
+    [0, 6, 7, 8, 0, 0],
+  ],
+  [
+    [0, 0, 1],
+    [0, 0, 9, 10, 11, 0],
+  ],
+  [
+    [-1, 0, 0],
+    [0, 0, 0, 12, 13, 14],
+  ],
+  [
+    [0, 1, 0],
+    [17, 0, 0, 0, 15, 16],
+  ],
+  [
+    [0, 0, -1],
+    [0, 2, 1, 0, 0, 0],
+  ],
 ];
-const layers = [[], []];
-// Trace the G from its pink centre out to the gold tip.
-const buildOrder = [8, 9, 11, 15, 14, 17, 16, 13, 12, 10, 7, 6, 3, 4, 1, 2, 5];
-for (const [indexInLogo, [key, color, xy]] of design.entries()) {
-  const cell = key.split('').map((x) => Number(x) - 1),
-    [x, y, z] = cell;
-  // Inverse isometric projection. Each ray intersects a single selected block.
-  const verts = [];
-  for (let i = 0; i < 6; i += 2) {
-    const a = xy[i] / 240 / sq - (x - z) / 2,
-      b = xy[i + 1] / 240 - (x + z) / 2 + y;
-    const ray = [a + b / 3, (-2 * b) / 3, -a + b / 3],
-      lo = Math.min(...ray),
-      hi = Math.max(...ray);
-    const mid = ray.map((v) => v - (lo + hi) / 2);
-    // The long ray produces two vertices that coincide only in the aligned view.
-    for (const d of hi - lo < 0.5 ? [-0.355, 0.355] : [0]) verts.push(mid.map((v) => v + d));
-  }
-  if (verts.length !== 4 || verts.flat().some((v) => Math.abs(v) > blockHalf))
-    throw Error('Invalid cut: ' + key);
-  for (let k = 0; k < 2; k++) {
-    const vs = verts.map((v) => turn(v, k)),
-      index = code(turn(cell, k));
+const colours = ['#de2279', '#a336ba', '#564ad5', '#0784c2', '#08a1a8', '#07ad72', '#9db728', '#e2a314'].map(
+  rgb,
+);
+const sequence = [...colours, rgb('#f46124'), ...colours];
+const layers = [0, 1].map((k) => {
+  const wedges = cuts.map((cut) => {
+    const vs = cut.map((v) => turn(v, k));
     const facets = vs.map((opposite, i) => {
       const pts = vs.filter((_, j) => j !== i);
       let n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
       if (dot(n, sub(opposite, pts[0])) > 0) n = mul(n, -1);
       return { pts, n };
     });
-    if (layers[k][index]) throw Error('Duplicate crystal');
-    layers[k][index] = { facets, c: rgb(color), step: buildOrder.indexOf(indexInLogo + 1) };
+    return { facets, vertices: vs, centre: mul(vs.reduce(add), 0.25) };
+  });
+  const layer = [];
+  for (const [cell, ids] of layout) {
+    layer[code(turn(cell, k))] = ids.flatMap((id, i) =>
+      id ? [{ ...wedges[i], c: sequence[id - 1], step: id - 1 }] : [],
+    );
   }
-}
+  return layer;
+});
 const faceRadius = 1 + blockHalf;
 const outerRadius = 2 * faceRadius;
 
@@ -178,9 +186,16 @@ function buildProgress(time) {
   return clamp((time - showcaseEnd - 1) / 4);
 }
 
-function pieceSize(progress, step) {
-  return ease((progress * (buildOrder.length + 2) - step) / 3);
-}
+// Trace the perimeter first, then the two remaining edges of the tetrahedron.
+const traceEdges = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 0],
+  [0, 2],
+  [1, 3],
+];
+const gold = [255, 207, 124];
 
 for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
   const canvas = panel.querySelector('canvas');
@@ -237,14 +252,11 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
     g.lineWidth = width;
     g.stroke();
   }
-  function crystal(solid, centre, alpha, lock, size = 1) {
-    if (!solid || alpha < 0.001 || size === 0) return;
-    const { facets, c } = solid;
-    g.globalAlpha = alpha;
+  function crystal({ facets, c }, centre, lock) {
     for (const f of facets) {
       const facing = dot(f.n, U);
       if (facing < 0.0001) continue;
-      const pts = f.pts.map((p) => point(add(centre, size === 1 ? p : mul(p, size))));
+      const pts = f.pts.map((p) => point(add(centre, p)));
       const xs = pts.map((p) => p[0]),
         ys = pts.map((p) => p[1]);
       const l = Math.min(...xs),
@@ -262,14 +274,48 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
         [1, ink(c, v * 0.89, 1, gloss)],
       ]);
       g.fill();
-      stroke(ink(c, 0.85, 1, 0.04), S * size * 0.005);
+      stroke(ink(c, 0.85, 1, 0.04), S * 0.005);
       const bevel = gradient(l, t, r, b, [
         [0, '#ffffffde'],
         [0.35, '#ffffff4f'],
         [0.63, '#ffffff05'],
         [1, '#ffffff88'],
       ]);
-      stroke(bevel, S * size * 0.008);
+      stroke(bevel, S * 0.008);
+    }
+  }
+  function crystallise(wedge, centre, lock, progress) {
+    const t = (progress - (0.43 * wedge.step) / (sequence.length - 1)) / 0.55;
+    if (t <= 0) return;
+    const fill = ease((t - 0.45) / 0.49);
+    if (fill > 0) {
+      g.globalAlpha = fill;
+      crystal(wedge, centre, lock);
+    }
+
+    const trace = ease(t / 0.56);
+    const wire = 1 - ease((t - 0.64) / 0.36);
+    if (!trace || !wire) return;
+    const points = wedge.vertices.map((v) => point(add(centre, v)));
+    g.globalAlpha = wire;
+    for (const [k, [i, j]] of traceEdges.entries()) {
+      const part = clamp(1.7 * trace - k * 0.14);
+      if (!part) break;
+      const start = points[i];
+      g.beginPath();
+      g.moveTo(...start);
+      g.lineTo(...add(start, mul(sub(points[j], start), part)));
+      stroke(ink(gold, 1, 0.15), S * 0.05);
+      stroke(ink(gold, 1, 0.98), S * 0.017);
+    }
+  }
+  function drawBlock(wedges, centre, alpha, lock, progress) {
+    if (!wedges || alpha < 0.001 || !progress) return;
+    const ordered = wedges.slice().sort((a, b) => dot(a.centre, U) - dot(b.centre, U));
+    g.globalAlpha = alpha;
+    for (const wedge of ordered) {
+      if (metatron && progress < 1) crystallise(wedge, centre, lock, progress);
+      else crystal(wedge, centre, lock);
     }
     g.globalAlpha = 1;
   }
@@ -439,8 +485,6 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
       constellation(cage, false);
     }
     const blend = ease((f - 0.28) / 0.44);
-    const a = layers[0],
-      b = four ? layers[1] : null;
     const lock = clamp(
       1 -
         4 *
@@ -453,17 +497,10 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
     const clarity = (0.86 - 0.23 * lock) * (metatron ? 0.42 + 0.34 * extension : 1);
     for (const cell of ordered) {
       const centre = mul(cell, 1 + gap),
-        idx = code(cell),
-        [px, py] = point(centre);
-      const front = a[idx],
-        other = b && b[idx],
-        first = b ? 1 - blend : 1;
-      const size = metatron && front ? pieceSize(progress, front.step) : 1;
-      if (front && size) halo(px, py, S * 0.86 * size, S * 0.86 * size, ink(front.c, 1, first * 0.115));
-      if (other) halo(px, py, S * 0.86, S * 0.86, ink(other.c, 1, blend * 0.115));
+        idx = code(cell);
       shell(cell, centre, false, clarity);
-      crystal(front, centre, first, lock, size);
-      crystal(other, centre, blend, lock);
+      drawBlock(layers[0][idx], centre, four ? 1 - blend : 1, lock, progress);
+      if (four) drawBlock(layers[1][idx], centre, blend, lock, progress);
       shell(cell, centre, true, clarity);
     }
     if (metatron) {

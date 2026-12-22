@@ -31,18 +31,20 @@ I kept that pattern and spaced the nine hues 40° apart on the OKLCH colour whee
 
 I tried putting the triangles on the outside first. They looked like stickers.
 
-So I put a little coloured crystal inside 17 of the 27 cubes. In **Parallax**, they only line up from one angle. In **Four views**, I cheated a bit. I fade from one arrangement to the next so the G comes back every quarter turn.
+Turns out I only needed six of the 27 little cubes, the one in the middle of each face. I split each one into six identical wedges around a diagonal and coloured 17 of them.
 
-In my 3D version of Metatron's Cube, the five Platonic solids take turns inside the glass cube. Watch the octahedron. Its six tips sit right in the middle of the six glass faces. After the last solid, the G builds itself back up, one triangle at a time.
+Watch **Parallax** as the cube comes apart. You can see which pieces go where. In **Four views**, I cheated a bit. I fade from one arrangement to the next so the G comes back every quarter turn.
 
-Click and drag a cube to turn it, or swipe on your phone. Hold near either side to keep it spinning. Let go to resume the animation.
+In my 3D version of Metatron's Cube, the five Platonic solids take turns inside the glass cube. Watch the octahedron. Its six tips sit right in the middle of the six glass faces. After the last solid, fine gold lines trace the edges of each wedge. As the colour fills in, the G comes back.
+
+Drag a cube to turn it. On your phone, swipe sideways and hold your finger near the left or right edge to keep it spinning. Let go to resume the animation.
 
 <style>
 .graef-cubes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
 @media (max-width:600px) { .graef-cubes { grid-template-columns:minmax(0,1fr); } }
 .graef-cubes [data-cube] { position:relative; overflow:hidden; border-radius:12px; color:#f5f7fb; background:#0c111b; }
 .graef-cubes [data-cube="four"] { color:#152337; background:#f0f3f7; }
-.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:pan-y pinch-zoom; cursor:grab; outline-offset:-4px; }
+.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:pan-y pinch-zoom; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; cursor:grab; outline-offset:-4px; }
 .graef-cubes canvas:active { cursor:grabbing; }
 .graef-cubes [data-cube="metatron"] { grid-column:1/-1; }
 .graef-cubes [data-cube="metatron"] canvas { aspect-ratio:3/2; }

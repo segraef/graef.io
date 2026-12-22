@@ -14,7 +14,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-22T09:23:44+10:00">
-		<meta property="article:modified_time" content="2026-12-22T09:23:44+10:00">
+		<meta property="article:modified_time" content="2026-12-22T13:10:26+10:00">
 		<meta property="article:tag" content="Graef.io">
 		<meta property="article:tag" content="Design">
 		<meta property="article:tag" content="Geometry">
@@ -38,8 +38,8 @@
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https:\/\/graef.io\/the-story-behind-my-logo\/"
-        },"image": ["https:\/\/graef.io\/logo.png"],"genre": "posts","keywords": "graef.io, design, geometry, Rubik\u0027s Cube","wordcount":  376 ,
-        "url": "https:\/\/graef.io\/the-story-behind-my-logo\/","datePublished": "2026-12-22T09:23:44+10:00","dateModified": "2026-12-22T09:23:44+10:00","publisher": {
+        },"image": ["https:\/\/graef.io\/logo.png"],"genre": "posts","keywords": "graef.io, design, geometry, Rubik\u0027s Cube","wordcount":  414 ,
+        "url": "https:\/\/graef.io\/the-story-behind-my-logo\/","datePublished": "2026-12-22T09:23:44+10:00","dateModified": "2026-12-22T13:10:26+10:00","publisher": {
             "@type": "Organization",
             "name": "greaf.io","logo": "https:\/\/graef.io\/logo.png"},"author": {
                 "@type": "Person",
@@ -136,7 +136,7 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animated flipInX">How a Rubik&#39;s Cube Became My Logo</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="https://graef.io" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle fa-fw"></i>Sebastian Gräf</a></span>&nbsp;<span class="post-category">included in <a href="/categories/other/"><i class="far fa-folder fa-fw"></i>Other</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw"></i>&nbsp;<time datetime="Tuesday, Dec 22, 2026">Tuesday, Dec 22, 2026</time>&nbsp;<i class="fas fa-pencil-alt fa-fw"></i>&nbsp;376 words&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw"></i>&nbsp;<time datetime="Tuesday, Dec 22, 2026">Tuesday, Dec 22, 2026</time>&nbsp;<i class="fas fa-pencil-alt fa-fw"></i>&nbsp;414 words&nbsp;
                 
                 <i class="far fa-clock fa-fw"></i>&nbsp;2 minutes&nbsp;</div>
         </div><div class="featured-image"><img
@@ -186,15 +186,16 @@
 <p>I kept that pattern and spaced the nine hues 40° apart on the OKLCH colour wheel. That&rsquo;s the version I&rsquo;m going with. <strong>Harmonic.</strong></p>
 <h2 id="what-if-the-g-was-inside-the-cube">What if the G was inside the cube?</h2>
 <p>I tried putting the triangles on the outside first. They looked like stickers.</p>
-<p>So I put a little coloured crystal inside 17 of the 27 cubes. In <strong>Parallax</strong>, they only line up from one angle. In <strong>Four views</strong>, I cheated a bit. I fade from one arrangement to the next so the G comes back every quarter turn.</p>
-<p>In my 3D version of Metatron&rsquo;s Cube, the five Platonic solids take turns inside the glass cube. Watch the octahedron. Its six tips sit right in the middle of the six glass faces. After the last solid, the G builds itself back up, one triangle at a time.</p>
-<p>Click and drag a cube to turn it, or swipe on your phone. Hold near either side to keep it spinning. Let go to resume the animation.</p>
+<p>Turns out I only needed six of the 27 little cubes, the one in the middle of each face. I split each one into six identical wedges around a diagonal and coloured 17 of them.</p>
+<p>Watch <strong>Parallax</strong> as the cube comes apart. You can see which pieces go where. In <strong>Four views</strong>, I cheated a bit. I fade from one arrangement to the next so the G comes back every quarter turn.</p>
+<p>In my 3D version of Metatron&rsquo;s Cube, the five Platonic solids take turns inside the glass cube. Watch the octahedron. Its six tips sit right in the middle of the six glass faces. After the last solid, fine gold lines trace the edges of each wedge. As the colour fills in, the G comes back.</p>
+<p>Drag a cube to turn it. On your phone, swipe sideways and hold your finger near the left or right edge to keep it spinning. Let go to resume the animation.</p>
 <style>
 .graef-cubes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
 @media (max-width:600px) { .graef-cubes { grid-template-columns:minmax(0,1fr); } }
 .graef-cubes [data-cube] { position:relative; overflow:hidden; border-radius:12px; color:#f5f7fb; background:#0c111b; }
 .graef-cubes [data-cube="four"] { color:#152337; background:#f0f3f7; }
-.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:pan-y pinch-zoom; cursor:grab; outline-offset:-4px; }
+.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:pan-y pinch-zoom; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; cursor:grab; outline-offset:-4px; }
 .graef-cubes canvas:active { cursor:grabbing; }
 .graef-cubes [data-cube="metatron"] { grid-column:1/-1; }
 .graef-cubes [data-cube="metatron"] canvas { aspect-ratio:3/2; }
