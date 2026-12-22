@@ -11,7 +11,7 @@ Back in 2010 I wanted a G for Gräf. I love Rubik's Cubes. Look at one from a co
 
 ## What about the missing point?
 
-Over the years I've become fascinated by geometry, especially the five [Platonic solids](https://mathworld.wolfram.com/PlatonicSolid.html) and [Metatron's Cube](https://mathworld.wolfram.com/MetatronsCube.html). So while redrawing the 17 triangles I thought, hang on, how much of that geometry is in there already?
+Over the years I've become fascinated by geometry, especially the five [Platonic solids][platonic] and [Metatron's Cube][metatron]. So while redrawing the 17 triangles I thought, hang on, how much of that geometry is in there already?
 
 ![Metatron's Cube beside the G. The gold ring marks the only unused point, at the top right.](the-open-point.jpg)
 
@@ -37,14 +37,14 @@ Watch **Parallax** as the cube comes apart. You can see which pieces go where. I
 
 In my 3D version of Metatron's Cube, the five Platonic solids take turns inside the glass cube. Watch the octahedron. Its six tips sit right in the middle of the six glass faces. After the last solid, fine gold lines trace the edges of each wedge. As the colour fills in, the G comes back.
 
-Drag a cube to turn it. On your phone, swipe sideways and hold your finger near the left or right edge to keep it spinning. Let go to resume the animation.
+Drag a cube in any direction to turn it. Hold near the left or right edge to keep it spinning. On your phone, swipe on a title bar or outside the cubes to scroll the page.
 
 <style>
 .graef-cubes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
 @media (max-width:600px) { .graef-cubes { grid-template-columns:minmax(0,1fr); } }
 .graef-cubes [data-cube] { position:relative; overflow:hidden; border-radius:12px; color:#f5f7fb; background:#0c111b; }
 .graef-cubes [data-cube="four"] { color:#152337; background:#f0f3f7; }
-.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:pan-y pinch-zoom; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; cursor:grab; outline-offset:-4px; }
+.graef-cubes canvas { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:none; touch-action:pinch-zoom; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; cursor:grab; outline-offset:-4px; }
 .graef-cubes canvas:active { cursor:grabbing; }
 .graef-cubes [data-cube="metatron"] { grid-column:1/-1; }
 .graef-cubes [data-cube="metatron"] canvas { aspect-ratio:3/2; }
@@ -52,6 +52,7 @@ Drag a cube to turn it. On your phone, swipe sideways and hold your finger near 
 .graef-cubes .solid-name { position:absolute; inset:auto 0 10px; color:#f1dbaf; font-size:13px; line-height:20px; text-align:center; pointer-events:none; }
 .graef-cubes strong, .graef-cubes button { position:absolute; top:0; padding:0 12px; line-height:36px; }
 .graef-cubes strong { left:0; font-size:14px; pointer-events:none; }
+@media (any-pointer:coarse) { .graef-cubes strong { right:0; pointer-events:auto; } }
 .graef-cubes button { right:0; color:inherit; background:none; border:none; font-size:13px; cursor:pointer; outline-offset:-4px; }
 .graef-cubes button:hover { text-decoration:underline; }
 </style>
@@ -74,4 +75,12 @@ Drag a cube to turn it. On your phone, swipe sideways and hold your finger near 
   </div>
 </div>
 <script type="module" src="./cubes.js"></script>
+
+## References
+
+- [Platonic Solid][platonic], Wolfram MathWorld. The five regular solids and how they unfold.
+- [Metatron's Cube][metatron], Wolfram MathWorld. The 13 points and the lines connecting them.
+
+[platonic]: https://mathworld.wolfram.com/PlatonicSolid.html
+[metatron]: https://mathworld.wolfram.com/MetatronsCube.html
 
