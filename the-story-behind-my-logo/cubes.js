@@ -197,11 +197,12 @@ const traceEdges = [
 ];
 const gold = [255, 207, 124];
 
-for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
+for (const panel of document.querySelectorAll('.graef-cubes [data-cube], [data-animated-cover]')) {
   const canvas = panel.querySelector('canvas');
   const button = panel.querySelector('button');
   const g = canvas.getContext('2d', { alpha: false });
-  const four = panel.dataset.cube === 'four';
+  const poster = panel.querySelector('img');
+  const four = Boolean(poster) || panel.dataset.cube === 'four';
   const metatron = panel.dataset.cube === 'metatron';
   const caption = panel.querySelector('.solid-name');
   const bright = four;
@@ -446,7 +447,7 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
   function draw() {
     const W = canvas.width,
       H = canvas.height,
-      radius = metatron ? H * 0.388 : W * 0.43;
+      radius = H * (metatron ? 0.388 : 0.43);
     X = W / 2;
     Y = H * (metatron ? 0.5 : 0.515);
     const time = phase * cycle;
@@ -581,13 +582,14 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
     playing = on;
     if (pointer) pointer.spin = 0;
     button.textContent = on ? 'Pause' : 'Play';
-    button.setAttribute('aria-label', `${button.textContent} ${panel.querySelector('strong').textContent}`);
+    const name = poster ? 'cover animation' : panel.querySelector('strong').textContent;
+    button.setAttribute('aria-label', `${button.textContent} ${name}`);
     if (on) resume();
     else schedule();
   }
 
   canvas.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0 || pointer) return;
+    if (poster || !e.isPrimary || e.button !== 0 || pointer) return;
     canvas.setPointerCapture(e.pointerId);
     pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, moving: false, spin: 0 };
     schedule();
@@ -640,8 +642,16 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
     e.preventDefault();
   };
   button.onclick = () => play(!playing);
-  reduce.addEventListener('change', (e) => play(!e.matches));
+  function motionPreference() {
+    if (poster) {
+      poster.style.display = reduce.matches ? 'block' : 'none';
+      canvas.hidden = button.hidden = reduce.matches;
+    }
+    play(!reduce.matches);
+  }
+  reduce.addEventListener('change', motionPreference);
   new ResizeObserver(() => {
+    if (canvas.hidden) return;
     const scale = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
@@ -651,5 +661,5 @@ for (const panel of document.querySelectorAll('.graef-cubes [data-cube]')) {
     visible = entry.isIntersecting;
     schedule();
   }).observe(canvas);
-  play(playing);
+  motionPreference();
 }

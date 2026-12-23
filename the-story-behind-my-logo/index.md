@@ -74,7 +74,6 @@ Drag a cube in any direction to turn it. Hold near the left or right edge to kee
     <span class="solid-name"></span>
   </div>
 </div>
-<script type="module" src="./cubes.js"></script>
 
 ## References
 
